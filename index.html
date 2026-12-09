@@ -130,7 +130,7 @@
       /* ── 프로필: 사진 왼쪽 · 텍스트 오른쪽 (3:4) ── */
       .profile { padding: 110px 28px 8px; }
       .profile-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; }
-      .profile-fig { margin: 0; position: relative; }
+      .profile-fig { margin: 0; position: relative; max-width: 320px; }
       .profile-fig img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 22% center; }
       .profile-fig::after {
         content: ""; position: absolute; right: -14px; bottom: -14px; width: 84px; height: 84px;
@@ -326,7 +326,7 @@
         /* 히어로: 텍스트 먼저, 이미지는 아래 4:3 배너 */
         .hero { min-height: 0; display: flex; flex-direction: column; padding-top: 92px; }
         .hero-media { position: static; order: 2; margin-top: 30px; }
-        .hero-media img { height: auto; aspect-ratio: 4 / 3; object-position: 24% center; }
+        .hero-media img { height: auto; aspect-ratio: 3 / 2; object-position: 50% center; }
         .hero-media::after { display: none; }
         .hero-in { order: 1; padding: 0 20px 4px; }
         .hero-name { font-size: clamp(46px, 13.5vw, 68px); }
@@ -335,7 +335,7 @@
         /* 프로필: 한 줄로 쌓기 */
         .profile { padding: 72px 20px 8px; }
         .profile-grid { grid-template-columns: 1fr; gap: 28px; }
-        .profile-fig { max-width: 420px; }
+        .profile-fig { max-width: 220px; }
         .stat-strip { grid-template-columns: 1fr; gap: 0; }
         .stat { padding: 16px 0 0; border-top: 1px solid var(--line); margin-top: 14px; }
         .stat:first-child { border-top: none; margin-top: 0; }
@@ -404,7 +404,7 @@
     <main id="top">
       <!-- 히어로: 풀블리드 -->
       <section class="hero">
-        <div class="hero-media" aria-hidden="true"><img src="hero.webp" alt="" width="1920" height="1280"></div>
+        <div class="hero-media" aria-hidden="true"><img src="hero-dashboard.webp" alt="" width="1920" height="1196"></div>
         <div class="wrap hero-in">
           <p class="hero-eyebrow">OH BYEONGSEOK — PORTFOLIO</p>
           <p class="hero-name">OH<br>BYEONGSEOK</p>
@@ -420,7 +420,7 @@
       <section class="profile wrap" id="about">
         <div class="profile-grid">
           <figure class="profile-fig">
-            <img src="hero.webp" alt="소성로와 코팅 라인을 배경으로 차트가 표시된 태블릿을 든 공정 엔지니어 일러스트">
+            <img src="profile.jpg" alt="오병석 정장 증명사진" width="531" height="708">
           </figure>
           <div class="profile-text">
             <p class="sec-kicker">ABOUT</p>
