@@ -128,7 +128,7 @@
       .btn.primary:hover { background: var(--accent); border-color: var(--accent); }
 
       /* ── 프로필: 사진 왼쪽 · 텍스트 오른쪽 (3:4) ── */
-      .profile { padding: 110px 28px 8px; }
+      .profile { padding: 110px 28px 64px; }
       .profile-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; }
       .profile-fig { margin: 0; position: relative; max-width: 200px; }
       .profile-fig img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 22% center; }
@@ -152,7 +152,7 @@
       .stat span { display: block; margin-top: 6px; font-size: 13px; color: var(--muted); font-weight: 600; }
 
       /* ── 섹션 공통 ─────────────────────────── */
-      section { padding: 104px 0 8px; }
+      section { padding: 120px 0 64px; }
       .sec-kicker {
         font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
         letter-spacing: .24em; color: var(--accent); margin: 0 0 14px; text-transform: uppercase;
@@ -337,7 +337,7 @@
         h1 { font-size: clamp(23px, 6.4vw, 28px); }
         .hero-cta .btn { flex: 1 1 auto; justify-content: center; }
         /* 프로필: 한 줄로 쌓기 */
-        .profile { padding: 72px 20px 8px; }
+        .profile { padding: 72px 20px 40px; }
         .profile-grid { grid-template-columns: 1fr; gap: 28px; }
         .profile-fig { max-width: 160px; }
         .stat-strip { grid-template-columns: 1fr; gap: 0; }
@@ -345,7 +345,7 @@
         .stat:first-child { border-top: none; margin-top: 0; }
         .stat b { font-size: 26px; }
         /* 섹션 */
-        section { padding: 72px 0 8px; }
+        section { padding: 88px 0 40px; }
         .work-row { grid-template-columns: 1fr; gap: 6px; padding: 28px 2px; }
         .work-row .idx { padding-top: 0; }
         .steps { grid-template-columns: 1fr; }
