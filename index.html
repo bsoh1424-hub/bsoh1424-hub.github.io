@@ -128,7 +128,7 @@
       .btn.primary:hover { background: var(--accent); border-color: var(--accent); }
 
       /* ── 프로필: 사진 왼쪽 · 텍스트 오른쪽 (3:4) ── */
-      .profile { padding: 110px 0 8px; }
+      .profile { padding: 110px 28px 8px; }
       .profile-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; }
       .profile-fig { margin: 0; position: relative; }
       .profile-fig img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 22% center; }
@@ -305,13 +305,14 @@
         .topbar { background: rgba(255, 255, 255, .96); border-bottom: 1px solid var(--line); }
         .topbar-in { min-height: 60px; }
         .mobile-menu {
-          display: block; position: fixed; inset: 60px 0 0 0; z-index: 39;
-          background: #fff; padding: 12px 20px 40px;
+          display: block; position: fixed; inset: 0; z-index: 39;
+          background: #fff; padding: 84px 20px 40px;
+          overflow-y: auto; overscroll-behavior: contain;
           opacity: 0; visibility: hidden; transform: translateY(-8px);
           transition: opacity .2s ease, transform .2s ease, visibility .2s;
         }
         body.menu-open .mobile-menu { opacity: 1; visibility: visible; transform: none; }
-        body.menu-open { overflow: hidden; }
+        html.menu-open, body.menu-open { overflow: hidden; }
         .mobile-menu nav { display: grid; }
         .mobile-menu nav a {
           display: block; padding: 18px 4px; font-size: 24px; font-weight: 800;
@@ -327,12 +328,12 @@
         .hero-media { position: static; order: 2; margin-top: 30px; }
         .hero-media img { height: auto; aspect-ratio: 4 / 3; object-position: 24% center; }
         .hero-media::after { display: none; }
-        .hero-in { order: 1; padding: 0 0 4px; }
+        .hero-in { order: 1; padding: 0 20px 4px; }
         .hero-name { font-size: clamp(46px, 13.5vw, 68px); }
         h1 { font-size: clamp(23px, 6.4vw, 28px); }
         .hero-cta .btn { flex: 1 1 auto; justify-content: center; }
         /* 프로필: 한 줄로 쌓기 */
-        .profile { padding: 72px 0 8px; }
+        .profile { padding: 72px 20px 8px; }
         .profile-grid { grid-template-columns: 1fr; gap: 28px; }
         .profile-fig { max-width: 420px; }
         .stat-strip { grid-template-columns: 1fr; gap: 0; }
@@ -350,7 +351,10 @@
         .skill-cols { grid-template-columns: 1fr; }
         .role-grid { grid-template-columns: 1fr; }
         .contact { grid-template-columns: 1fr; padding: 32px 22px; margin-top: 72px; }
+        .contact-line { flex-wrap: wrap; }
+        .contact-line a { flex: 1 1 100%; word-break: normal; overflow-wrap: anywhere; }
         .project-in, .shot-frame, .p-foot { padding-left: 20px; padding-right: 20px; }
+        .repo-link { white-space: normal; line-height: 1.45; max-width: 100%; text-align: left; }
         .shot-tabs { grid-template-columns: repeat(2, 1fr); padding-left: 20px; padding-right: 20px; }
         .shot-tabs.cols-3 { grid-template-columns: repeat(2, 1fr); }
         .p-note { margin-left: 20px; margin-right: 20px; }
@@ -383,7 +387,9 @@
         <a class="gh-link" href="https://github.com/bsoh1424-hub" target="_blank" rel="noopener noreferrer" aria-label="GitHub — bsoh1424-hub"><svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
         <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
       </div>
-      <div class="mobile-menu" id="mobileMenu">
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
         <nav aria-label="모바일 목차">
           <a href="#work">하는 일</a>
           <a href="#method">일하는 방식</a>
@@ -394,7 +400,6 @@
           <a class="m-gh" href="https://github.com/bsoh1424-hub" target="_blank" rel="noopener noreferrer">GitHub — bsoh1424-hub</a>
         </nav>
       </div>
-    </header>
 
     <main id="top">
       <!-- 히어로: 풀블리드 -->
@@ -790,12 +795,14 @@
         var btn = document.getElementById("menuBtn");
         btn.addEventListener("click", function () {
           var open = document.body.classList.toggle("menu-open");
+          document.documentElement.classList.toggle("menu-open", open);
           btn.setAttribute("aria-expanded", open ? "true" : "false");
           btn.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
         });
         document.querySelectorAll("#mobileMenu a").forEach(function (a) {
           a.addEventListener("click", function () {
             document.body.classList.remove("menu-open");
+            document.documentElement.classList.remove("menu-open");
             btn.setAttribute("aria-expanded", "false");
             btn.setAttribute("aria-label", "메뉴 열기");
           });
