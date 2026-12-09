@@ -212,7 +212,7 @@
       .job li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 6px; height: 6px; background: var(--accent); }
       .job li b { color: var(--ink); }
 
-      /* ── 프로젝트 ─────────────────────────── */
+      /* ── 주요 성과 ─────────────────────────── */
       .project { background: var(--surface); border: 1px solid var(--line-strong); overflow: hidden; margin-bottom: 26px; }
       .project-in { padding: 34px 34px 10px; }
       .project .p-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
@@ -384,7 +384,7 @@
           <a href="#work">하는 일</a>
           <a href="#method">일하는 방식</a>
           <a href="#career">경력</a>
-          <a href="#projects">프로젝트</a>
+          <a href="#projects">주요 성과</a>
           <a href="#skills">역량·자격</a>
           <a href="#contact">연락처</a>
         </nav>
@@ -398,7 +398,7 @@
           <a href="#work">하는 일</a>
           <a href="#method">일하는 방식</a>
           <a href="#career">경력</a>
-          <a href="#projects">프로젝트</a>
+          <a href="#projects">주요 성과</a>
           <a href="#skills">역량·자격</a>
           <a href="#contact">연락처</a>
           <a class="m-gh" href="https://github.com/bsoh1424-hub" target="_blank" rel="noopener noreferrer">GitHub — bsoh1424-hub</a>
@@ -413,7 +413,7 @@
           <p class="hero-eyebrow">OH BYEONGSEOK — PORTFOLIO</p>
           <h1>현장의 이상을<br />데이터로 특정하는<br /><span class="hl">공정 엔지니어</span> 오병석</h1>
           <div class="hero-cta">
-              <a class="btn primary" href="#projects">대표 프로젝트 보기</a>
+              <a class="btn primary" href="#projects">주요 성과 보기</a>
               <a class="btn" href="mailto:bsoh1424@gmail.com">이메일 보내기</a>
             </div>
         </div>
@@ -573,14 +573,14 @@
         </div>
       </section>
 
-      <!-- 프로젝트 -->
+      <!-- 주요 성과 -->
       <section id="projects" class="wrap">
-        <div class="sec-head"><p class="sec-kicker"><span class="sec-no">04</span> PROJECTS</p><h2>대표 프로젝트</h2></div>
+        <div class="sec-head"><p class="sec-kicker"><span class="sec-no">04</span> ACHIEVEMENTS</p><h2>주요 성과</h2></div>
         <article class="project">
           <div class="project-in">
             <div class="p-head">
               <h3>불량 원인 추정 및 품질 예측 도구</h3>
-              <span class="p-kind">개인 프로젝트 · v15</span>
+              <span class="p-kind">개인 개발 · v15</span>
             </div>
             <p class="p-desc">
               양극재 제조 현장의 불량 분석 흐름을 그대로 옮긴 도구. 불량이 확정된 뒤에는 인자 데이터로
@@ -636,7 +636,7 @@
           <div class="project-in">
             <div class="p-head">
               <h3>연안 침식·폭풍해일 재난예측 플랫폼</h3>
-              <span class="p-kind">팀 프로젝트 · 팀장·프론트엔드</span>
+              <span class="p-kind">팀 개발 · 팀장·프론트엔드</span>
             </div>
             <p class="p-desc">
               <span style="display:block">10개 연안 관측소를 대상으로, KHOA 조위와 KMA 해양기상부이 관측값으로 PyTorch LSTM이 잔차를 예측하고 천문조 예보와 합쳐 3~24시간 8개 시점의 총수위를 내는 대시보드. 주의보·경보 임계와 비교해 판정한다.</span><span style="display:block">프론트는 Spring만 보고, Spring은 FastAPI 모델 서버만 부르는 3단 구조다. 팀장으로서 전체를 총괄하고 프론트엔드를 맡았다. 플랫폼은 폭풍해일 예측(LSTM)·연안 침식 분석(CNN)·방재 RAG로 구성되며, 이 섹션은 내가 맡은 폭풍해일 예측 부분을 다룬다.</span>
@@ -654,7 +654,7 @@
               <div><b>팀장 검토·재훈련</b>전 분야를 살펴 잘못된 부분을 고쳤다. 결측값을 0으로 넣어 계산하던 방식을 버리고 결측을 제거하고 학습했다. 0으로 넣으면 잔차가 크게 벌어져 예측이 틀어졌기 때문이다. 통영 기준 +12h MAE 7.30→4.75cm, +24h 10.70→5.51cm로 줄었다.</div>
             </div>
           </div>
-          <p class="p-note" style="margin-top:18px">팀 프로젝트 · 담당: 전체 총괄·프론트엔드(Next.js 대시보드·예측 곡선, 수집기 실제화, 인증·토큰 만료 감지) · 스크린샷 3장 준비 중</p>
+          <p class="p-note" style="margin-top:18px">팀 개발 · 담당: 전체 총괄·프론트엔드(Next.js 대시보드·예측 곡선, 수집기 실제화, 인증·토큰 만료 감지) · 스크린샷 3장 준비 중</p>
           <div class="shot-tabs cols-3" role="tablist" aria-label="재난예측 구동 화면 선택">
             <button class="shot-tab" role="tab" id="tab-surge-map" aria-selected="true" aria-controls="panel-surge-map" data-shot-group="surge" data-shot="surge-map"><span class="thumb-ph">종합현황<br>화면 준비 중</span><span class="thumb-label">종합현황 지도</span></button>
             <button class="shot-tab" role="tab" id="tab-surge-forecast" aria-selected="false" aria-controls="panel-surge-forecast" data-shot-group="surge" data-shot="surge-forecast"><span class="thumb-ph">예보 상세<br>화면 준비 중</span><span class="thumb-label">예보 상세·예측 곡선</span></button>
@@ -765,7 +765,7 @@
 
     <script>
       (function () {
-        // 프로젝트 화면 전환 탭 (프로젝트별 그룹 단위로 동작)
+        // 성과 화면 전환 탭 (성과별 그룹 단위로 동작)
         var tabs = Array.prototype.slice.call(document.querySelectorAll(".shot-tab"));
         var panels = Array.prototype.slice.call(document.querySelectorAll("[data-shot-panel]"));
         tabs.forEach(function (tab) {
