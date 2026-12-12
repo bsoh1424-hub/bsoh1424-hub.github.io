@@ -371,6 +371,16 @@
         .hero-cta .btn { width: 100%; }
       }
 
+    
+      /* 화면 이미지 모달 (클릭하면 크게 보기) */
+      .shot-frame figure img { cursor: zoom-in; }
+      .lightbox { position: fixed; inset: 0; z-index: 1000; display: none; flex-direction: column; overflow: auto; padding: 20px; background: rgba(8,12,18,.92); }
+      .lightbox.open { display: flex; }
+      .lightbox img { margin: auto; flex: none; max-width: 100%; max-height: calc(100vh - 110px); object-fit: contain; background: #fff; cursor: zoom-in; }
+      .lightbox img.actual { max-width: none; max-height: none; cursor: zoom-out; }
+      .lightbox-caption { color: #e8edf3; text-align: center; font-size: 14px; line-height: 1.5; padding: 14px 8px 2px; }
+      .lightbox-close { position: fixed; top: 12px; right: 16px; z-index: 1001; width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; border-radius: 50%; }
+      .lightbox-close:hover { background: rgba(255,255,255,.2); }
     </style>
   </head>
   <body>
@@ -594,7 +604,7 @@
               <div class="metric"><b>3단 구성</b><span>Next.js 화면 · FastAPI 분석 · Spring + MariaDB</span></div>
             </div>
             <p style="margin:10px 0 14px;font-size:13.5px;color:var(--muted)">RAG 재평가 (2026-11-13, 가상 데이터 검증 기준) — 검색 적중 8/8 · 답 키워드 8/8 · 문서 밖 거절 2/2</p>
-            <p style="margin:10px 0 14px;font-size:13.5px;color:var(--muted)">v15 (2026-12-03, 가상 데이터 검증 기준) — 예측 RF 교차검증 R² 0.686 · 테스트 0.690 (3,000 LOT, 41개 특징), EDS Ni 0.436 · Co 0.577 · Mn 0.271, 정제 데이터(현장 지식 반영) 3개 타깃: li_ni_mixing 교차검증 0.619 · xrd_i003_i104 0.380 · c_axis 0.728. 서빙은 v15.0.</p>
+            <p style="margin:10px 0 14px;font-size:13.5px;color:var(--muted)">v15 (2026-12-03, 가상 데이터 검증 기준) — 예측 RF 교차검증 R² 0.686 · 테스트 0.690 (3,000 LOT, 41개 특징), EDS Ni 0.436 · Co 0.577 · Mn 0.271, 정제 데이터(현장 지식 반영) 3개 타깃: li_ni_mixing 교차검증 0.619 · xrd_i003_i104 0.380 · c_axis 0.728. 서빙은 v15.0. 아래 이미지를 클릭하면 크게 볼 수 있습니다.</p>
           </div>
           <div class="shot-tabs" role="tablist" aria-label="MES 구동 화면 선택">
             <button class="shot-tab" role="tab" id="tab-mes-home" aria-selected="true" aria-controls="panel-mes-home" data-shot-group="mes" data-shot="mes-home"><img src="thumbs/mes-home.webp" alt="" loading="lazy"><span class="thumb-label">홈 품질 현황</span></button>
@@ -647,7 +657,7 @@
               <div class="metric"><b>PyTorch LSTM</b><span>잔차 예측 모델 · 결측 제거 후 재훈련</span></div>
               <div class="metric"><b>3단 구성</b><span>Next.js 화면 · Spring · FastAPI + MariaDB</span></div>
             </div>
-            <p style="margin:10px 0 14px;font-size:13.5px;color:var(--muted)">아래 3장은 실제 관측 데이터로 구동한 화면입니다.</p>
+            <p style="margin:10px 0 14px;font-size:13.5px;color:var(--muted)">아래 3장은 실제 관측 데이터로 구동한 화면입니다. 이미지를 클릭하면 크게 볼 수 있습니다.</p>
             <div class="role-grid">
               <div><b>종합현황 대시보드</b>대한민국 연안 지도(KoreaCoastMap)에 10개 관측소 마커, 현재 관측 수위와 12시간 뒤 예상 총수위, 주의보·경보 판정을 한 화면에 표시</div>
               <div><b>예보 상세·예측 곡선</b>관측소별 예보 페이지와 예측 곡선(DoubleCurveChart)으로 관측·천문조·예측 흐름을 확인</div>
@@ -662,15 +672,15 @@
           </div>
           <div class="shot-frame">
             <figure id="panel-surge-map" role="tabpanel" aria-labelledby="tab-surge-map" data-shot-group="surge" data-shot-panel="surge-map">
-              <img src="thumbs/surge-map.webp" alt="전국 연안 조위관측소 실시간 종합 상황판 — 대한민국 연안 지도에 10개 관측소 마커, 보령 관측소 현재 관측 수위 642cm와 12시간 뒤 예상 총수위 533cm, 주의보·경보 기준과 정상 수위 판정 표시" width="1280" height="484" />
+              <img src="thumbs/surge-map.webp" data-full="thumbs/surge-map-full.webp" alt="전국 연안 조위관측소 실시간 종합 상황판 — 대한민국 연안 지도에 10개 관측소 마커, 보령 관측소 현재 관측 수위 642cm와 12시간 뒤 예상 총수위 533cm, 주의보·경보 기준과 정상 수위 판정 표시" width="1280" height="484" />
               <figcaption>종합현황 지도 — 10개 관측소 마커와 선택 관측소의 현재 관측 수위·12시간 뒤 예상 총수위·주의보·경보 판정</figcaption>
             </figure>
             <figure id="panel-surge-forecast" role="tabpanel" aria-labelledby="tab-surge-forecast" data-shot-group="surge" data-shot-panel="surge-forecast" hidden>
-              <img src="thumbs/surge-forecast.webp" alt="부산 폭풍해일 딥러닝 예측 모델 화면 — 과거 24시간 실측 곡선과 3~24시간 8개 시점의 총수위·천문조·잔차 예측점, 주의보 183cm·경보 214cm 기준선, 최고 예상 총수위 123cm와 안전 수위 판정 표시" width="1280" height="606" />
+              <img src="thumbs/surge-forecast.webp" data-full="thumbs/surge-forecast-full.webp" alt="부산 폭풍해일 딥러닝 예측 모델 화면 — 과거 24시간 실측 곡선과 3~24시간 8개 시점의 총수위·천문조·잔차 예측점, 주의보 183cm·경보 214cm 기준선, 최고 예상 총수위 123cm와 안전 수위 판정 표시" width="1280" height="606" />
               <figcaption>예보 상세·예측 곡선 — 부산 관측소의 예측 곡선과 잔차·총수위 흐름</figcaption>
             </figure>
             <figure id="panel-surge-rag" role="tabpanel" aria-labelledby="tab-surge-rag" data-shot-group="surge" data-shot-panel="surge-rag" hidden>
-              <img src="thumbs/surge-rag.webp" alt="방재 RAG AI 어시스턴트 화면 — 주의보 기준 초과 시 조치 질문에 근거 출처(국민행동요령 등)와 함께 답변, 관측소별 폭풍해일 특보 기준 참고표 표시" width="1280" height="414" />
+              <img src="thumbs/surge-rag.webp" data-full="thumbs/surge-rag-full.webp" alt="방재 RAG AI 어시스턴트 화면 — 주의보 기준 초과 시 조치 질문에 근거 출처(국민행동요령 등)와 함께 답변, 관측소별 폭풍해일 특보 기준 참고표 표시" width="1280" height="414" />
               <figcaption>RAG Q&amp;A — 방재 RAG 질의응답 화면, 근거 출처와 함께 답변</figcaption>
             </figure>
           </div>
@@ -817,6 +827,54 @@
             btn.setAttribute("aria-expanded", "false");
             btn.setAttribute("aria-label", "메뉴 열기");
           });
+        });
+      })();
+    </script>
+      <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="화면 크게 보기">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="닫기">&times;</button>
+      <img id="lightboxImg" alt="">
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+    <script>
+      (function () {
+        // 화면 이미지 클릭 시 모달로 크게 보기
+        var lb = document.getElementById("lightbox");
+        var lbImg = document.getElementById("lightboxImg");
+        var lbCap = document.getElementById("lightboxCaption");
+        var lbClose = document.getElementById("lightboxClose");
+        var lastFocus = null;
+        function open(img) {
+          lastFocus = img;
+          lbImg.src = img.getAttribute("data-full") || img.src;
+          lbImg.alt = img.alt || "";
+          lbImg.classList.remove("actual");
+          var fig = img.closest ? img.closest("figure") : null;
+          var cap = fig ? fig.querySelector("figcaption") : null;
+          lbCap.textContent = cap ? cap.textContent : "";
+          lb.classList.add("open");
+          document.body.style.overflow = "hidden";
+          lbClose.focus();
+        }
+        function close() {
+          lb.classList.remove("open");
+          lbImg.removeAttribute("src");
+          document.body.style.overflow = "";
+          if (lastFocus) { lastFocus.focus(); }
+        }
+        Array.prototype.slice.call(document.querySelectorAll(".shot-frame figure img")).forEach(function (img) {
+          img.setAttribute("tabindex", "0");
+          img.setAttribute("role", "button");
+          img.setAttribute("title", "클릭하면 크게 보기");
+          img.addEventListener("click", function () { open(img); });
+          img.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(img); }
+          });
+        });
+        lb.addEventListener("click", function (e) { if (e.target === lb) { close(); } });
+        lbImg.addEventListener("click", function () { lbImg.classList.toggle("actual"); });
+        lbClose.addEventListener("click", close);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && lb.classList.contains("open")) { close(); }
         });
       })();
     </script>
