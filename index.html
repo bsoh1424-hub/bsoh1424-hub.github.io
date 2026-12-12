@@ -647,31 +647,31 @@
               <div class="metric"><b>PyTorch LSTM</b><span>잔차 예측 모델 · 결측 제거 후 재훈련</span></div>
               <div class="metric"><b>3단 구성</b><span>Next.js 화면 · Spring · FastAPI + MariaDB</span></div>
             </div>
-            <p style="margin:10px 0 14px;font-size:13.5px;color:var(--muted)">화면은 실제 데이터로 찍어 넣을 예정입니다. 아래 3장은 자리표시자이며, 가짜·mock 화면이 아닙니다.</p>
+            <p style="margin:10px 0 14px;font-size:13.5px;color:var(--muted)">아래 3장은 실제 관측 데이터로 구동한 화면입니다.</p>
             <div class="role-grid">
               <div><b>종합현황 대시보드</b>대한민국 연안 지도(KoreaCoastMap)에 10개 관측소 마커, 현재 관측 수위와 12시간 뒤 예상 총수위, 주의보·경보 판정을 한 화면에 표시</div>
               <div><b>예보 상세·예측 곡선</b>관측소별 예보 페이지와 예측 곡선(DoubleCurveChart)으로 관측·천문조·예측 흐름을 확인</div>
               <div><b>팀장 검토·재훈련</b>전 분야를 살펴 잘못된 부분을 고쳤다. 결측값을 0으로 넣어 계산하던 방식을 버리고 결측을 제거하고 학습했다. 0으로 넣으면 잔차가 크게 벌어져 예측이 틀어졌기 때문이다. 통영 기준 +12h MAE 7.30→4.75cm, +24h 10.70→5.51cm로 줄었다.</div>
             </div>
           </div>
-          <p class="p-note" style="margin-top:18px">팀 개발 · 담당: 전체 총괄·프론트엔드(Next.js 대시보드·예측 곡선, 수집기 실제화, 인증·토큰 만료 감지) · 스크린샷 3장 준비 중</p>
+          <p class="p-note" style="margin-top:18px">팀 개발 · 담당: 전체 총괄·프론트엔드(Next.js 대시보드·예측 곡선, 수집기 실제화, 인증·토큰 만료 감지)</p>
           <div class="shot-tabs cols-3" role="tablist" aria-label="재난예측 구동 화면 선택">
-            <button class="shot-tab" role="tab" id="tab-surge-map" aria-selected="true" aria-controls="panel-surge-map" data-shot-group="surge" data-shot="surge-map"><span class="thumb-ph">종합현황<br>화면 준비 중</span><span class="thumb-label">종합현황 지도</span></button>
-            <button class="shot-tab" role="tab" id="tab-surge-forecast" aria-selected="false" aria-controls="panel-surge-forecast" data-shot-group="surge" data-shot="surge-forecast"><span class="thumb-ph">예보 상세<br>화면 준비 중</span><span class="thumb-label">예보 상세·예측 곡선</span></button>
-            <button class="shot-tab" role="tab" id="tab-surge-rag" aria-selected="false" aria-controls="panel-surge-rag" data-shot-group="surge" data-shot="surge-rag"><span class="thumb-ph">RAG Q&amp;A<br>화면 준비 중</span><span class="thumb-label">RAG Q&amp;A</span></button>
+            <button class="shot-tab" role="tab" id="tab-surge-map" aria-selected="true" aria-controls="panel-surge-map" data-shot-group="surge" data-shot="surge-map"><img src="thumbs/surge-map.webp" alt="" loading="lazy"><span class="thumb-label">종합현황 지도</span></button>
+            <button class="shot-tab" role="tab" id="tab-surge-forecast" aria-selected="false" aria-controls="panel-surge-forecast" data-shot-group="surge" data-shot="surge-forecast"><img src="thumbs/surge-forecast.webp" alt="" loading="lazy"><span class="thumb-label">예보 상세·예측 곡선</span></button>
+            <button class="shot-tab" role="tab" id="tab-surge-rag" aria-selected="false" aria-controls="panel-surge-rag" data-shot-group="surge" data-shot="surge-rag"><img src="thumbs/surge-rag.webp" alt="" loading="lazy"><span class="thumb-label">RAG Q&amp;A</span></button>
           </div>
           <div class="shot-frame">
             <figure id="panel-surge-map" role="tabpanel" aria-labelledby="tab-surge-map" data-shot-group="surge" data-shot-panel="surge-map">
-              <div class="shot-ph"><p class="shot-ph-title">종합현황 지도 — 실제 화면 준비 중</p><p>사용자가 PC에서 실제 데이터로 직접 찍어 넣을 예정입니다.</p><p class="shot-ph-file">필요 파일: thumbs/surge-map.webp · 화면: 홈(/) 대한민국 연안 지도 + 관측소 상세 카드</p></div>
-              <figcaption>종합현황 지도 — 10개 관측소 마커와 선택 관측소의 현재 관측 수위·12시간 뒤 예상 총수위·주의보·경보 판정 (실제 화면으로 교체 예정)</figcaption>
+              <img src="thumbs/surge-map.webp" alt="전국 연안 조위관측소 실시간 종합 상황판 — 대한민국 연안 지도에 10개 관측소 마커, 보령 관측소 현재 관측 수위 642cm와 12시간 뒤 예상 총수위 533cm, 주의보·경보 기준과 정상 수위 판정 표시" width="1280" height="484" />
+              <figcaption>종합현황 지도 — 10개 관측소 마커와 선택 관측소의 현재 관측 수위·12시간 뒤 예상 총수위·주의보·경보 판정</figcaption>
             </figure>
             <figure id="panel-surge-forecast" role="tabpanel" aria-labelledby="tab-surge-forecast" data-shot-group="surge" data-shot-panel="surge-forecast" hidden>
-              <div class="shot-ph"><p class="shot-ph-title">예보 상세·예측 곡선 — 실제 화면 준비 중</p><p>사용자가 PC에서 실제 데이터로 직접 찍어 넣을 예정입니다.</p><p class="shot-ph-file">필요 파일: thumbs/surge-forecast.webp · 화면: /forecast?station=BUSAN 예측 곡선</p></div>
-              <figcaption>예보 상세·예측 곡선 — 부산 관측소의 예측 곡선과 잔차·총수위 흐름 (실제 화면으로 교체 예정)</figcaption>
+              <img src="thumbs/surge-forecast.webp" alt="부산 폭풍해일 딥러닝 예측 모델 화면 — 과거 24시간 실측 곡선과 3~24시간 8개 시점의 총수위·천문조·잔차 예측점, 주의보 183cm·경보 214cm 기준선, 최고 예상 총수위 123cm와 안전 수위 판정 표시" width="1280" height="606" />
+              <figcaption>예보 상세·예측 곡선 — 부산 관측소의 예측 곡선과 잔차·총수위 흐름</figcaption>
             </figure>
             <figure id="panel-surge-rag" role="tabpanel" aria-labelledby="tab-surge-rag" data-shot-group="surge" data-shot-panel="surge-rag" hidden>
-              <div class="shot-ph"><p class="shot-ph-title">RAG Q&amp;A — 실제 화면 준비 중</p><p>사용자가 PC에서 실제 데이터로 직접 찍어 넣을 예정입니다.</p><p class="shot-ph-file">필요 파일: thumbs/surge-rag.webp · 화면: /rag 방재 RAG Q&amp;A (로그인 필요)</p></div>
-              <figcaption>RAG Q&amp;A — 방재 RAG 질의응답 화면, 근거 출처와 함께 답변 (실제 화면으로 교체 예정)</figcaption>
+              <img src="thumbs/surge-rag.webp" alt="방재 RAG AI 어시스턴트 화면 — 주의보 기준 초과 시 조치 질문에 근거 출처(국민행동요령 등)와 함께 답변, 관측소별 폭풍해일 특보 기준 참고표 표시" width="1280" height="414" />
+              <figcaption>RAG Q&amp;A — 방재 RAG 질의응답 화면, 근거 출처와 함께 답변</figcaption>
             </figure>
           </div>
           <div class="p-foot">
